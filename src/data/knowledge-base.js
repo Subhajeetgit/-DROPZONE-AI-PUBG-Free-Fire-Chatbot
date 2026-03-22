@@ -517,7 +517,7 @@ Kelly turns rotation into an attack. You arrive faster AND hit harder. 💥`
 • IGLs who call strategies
 • Support players who set up kills for teammates
 
-Tag them. Your squad hunts them down. GG. 🎯`
+Tag them. Your squad hunts them down. 🎯`
   },
 
   
