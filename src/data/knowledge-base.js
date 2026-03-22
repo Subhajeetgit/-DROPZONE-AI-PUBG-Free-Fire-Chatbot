@@ -1,14 +1,8 @@
-// src/data/knowledge-base.js
-// ─────────────────────────────────────────────────────────────────────────────
-// DROPZONE AI — LOCAL KNOWLEDGE BASE
-// No API. No internet. Pure data. The bot reads ONLY from this file.
-// To add knowledge: add a new entry to the correct section below.
-// Each entry has: keywords[] (what triggers it) + response (what the bot says)
-// ─────────────────────────────────────────────────────────────────────────────
+
 
 export const KB = [
 
-  // ── PUBG: ASSAULT RIFLES ─────────────────────────────────────────────────
+  
   {
     id: "m416",
     keywords: ["m416", "m4", "416"],
@@ -125,7 +119,7 @@ High skill ceiling = high reward. One of the deadliest guns in the right hands. 
 Perfect starter AR. Zero excuses with this in your hands. 🎮`
   },
 
-  // ── PUBG: SNIPERS ────────────────────────────────────────────────────────
+  
   {
     id: "awm",
     keywords: ["awm", "magnum", ".300"],
@@ -195,7 +189,7 @@ Nothing in this game sounds better than a Kar98 headshot. Go learn it. 🔥`
 • Pairs perfectly with an AR for a complete loadout`
   },
 
-  // ── PUBG: SMGs ───────────────────────────────────────────────────────────
+  
   {
     id: "vector",
     keywords: ["vector"],
@@ -238,7 +232,7 @@ If someone pushes you in a building and you have a Vector — they're dead. 💀
 • Underrated in final circles for close-range surprises`
   },
 
-  // ── PUBG: MAPS ───────────────────────────────────────────────────────────
+  
   {
     id: "erangel",
     keywords: ["erangel", "georgopol", "pochinki", "school", "military base", "rozhok"],
@@ -332,7 +326,7 @@ Sanhok is the best map for practice. Every game = 10 fights. 🔥`
 Play Karakin when you want to practice fighting, not surviving. Pure combat. 💥`
   },
 
-  // ── FREE FIRE: WEAPONS ───────────────────────────────────────────────────
+ 
   {
     id: "m1887",
     keywords: ["m1887", "1887", "shotgun ff", "double barrel"],
@@ -434,7 +428,7 @@ The SCAR is your Swiss Army knife. Never a bad choice. 🔥`
 Few things in gaming feel better than an AWM headshot in final circle. 🏆`
   },
 
-  // ── FREE FIRE: CHARACTERS ────────────────────────────────────────────────
+ 
   {
     id: "alok",
     keywords: ["alok", "dj alok", "drop the beat"],
@@ -526,7 +520,7 @@ Kelly turns rotation into an attack. You arrive faster AND hit harder. 💥`
 Tag them. Your squad hunts them down. GG. 🎯`
   },
 
-  // ── FREE FIRE: MAPS ──────────────────────────────────────────────────────
+  
   {
     id: "bermuda",
     keywords: ["bermuda", "clock tower", "peak ff", "mill", "ff map"],
@@ -571,7 +565,7 @@ You can't play Free Fire without knowing Bermuda. Learn every corner. 🏆`
 Grab a sniper, find high ground, pick enemies off. That's the Kalahari formula. 🎯`
   },
 
-  // ── FREE FIRE: GLOO WALL ─────────────────────────────────────────────────
+  
   {
     id: "gloo-wall",
     keywords: ["gloo", "gloo wall", "wall", "grenade wall"],
@@ -598,7 +592,7 @@ A throwable grenade that creates an instant ice wall when it lands.
 The player who uses Gloo Walls better almost always wins the fight. Practice it every game. 🏆`
   },
 
-  // ── SHARED: STRATEGIES ───────────────────────────────────────────────────
+  
   {
     id: "recoil",
     keywords: ["recoil", "spray control", "recoil control", "accuracy", "aim"],
@@ -855,7 +849,7 @@ A coordinated average squad beats a team of solo stars. Every time. 💪`
 Fix your settings ONCE. Then forget about them and focus on skill. ✅`
   },
 
-  // ── GREETINGS & META ─────────────────────────────────────────────────────
+ 
   {
     id: "hello",
     keywords: ["hi", "hello", "hey", "sup", "what's up", "yo", "hiya", "greetings"],
@@ -1058,8 +1052,7 @@ Drive fast. Park smart. Walk in silent. 👑`
   },
 ];
 
-// ─── SEARCH ENGINE ────────────────────────────────────────────────────────────
-// Finds the best matching KB entry for a user question
+
 export function findAnswer(query) {
   const q = query.toLowerCase().trim();
   const words = q.split(/\s+/);
@@ -1071,7 +1064,7 @@ export function findAnswer(query) {
     let score = 0;
     for (const kw of entry.keywords) {
       if (q.includes(kw)) {
-        score += kw.split(" ").length * 2; // multi-word keywords score higher
+        score += kw.split(" ").length * 2; 
       }
       for (const word of words) {
         if (kw.includes(word) && word.length > 2) {
@@ -1085,10 +1078,9 @@ export function findAnswer(query) {
     }
   }
 
-  // Only return if we're reasonably confident
+ 
   if (bestScore >= 2) return bestMatch;
 
-  // Try partial fallback
   if (bestScore >= 1) return bestMatch;
 
   return null;

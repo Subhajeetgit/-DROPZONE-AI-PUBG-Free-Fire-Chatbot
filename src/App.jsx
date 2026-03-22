@@ -14,7 +14,7 @@ const STARTERS = [
 
 const BADGES = ["CHICKEN DINNER 🍗", "SQUAD WIPE 💀", "BOOYAH! 🏆", "ACE ⚡", "LEGENDARY 👑"];
 
-// ─── TYPING EFFECT ────────────────────────────────────────────────────────────
+
 function useTypingEffect(text, speed = 8) {
   const [displayed, setDisplayed] = useState("");
   const [done, setDone] = useState(false);
@@ -39,7 +39,7 @@ function useTypingEffect(text, speed = 8) {
   return { displayed, done };
 }
 
-// ─── ANIMATED BG ─────────────────────────────────────────────────────────────
+
 function Background() {
   return (
     <div style={{ position: "fixed", inset: 0, zIndex: 0, pointerEvents: "none", overflow: "hidden" }}>
@@ -68,7 +68,7 @@ function Background() {
   );
 }
 
-// ─── BOT MESSAGE with typing effect ─────────────────────────────────────────
+
 function BotMessage({ text, badge, isLatest }) {
   const { displayed, done } = useTypingEffect(isLatest ? text : null, 6);
   const shown = isLatest ? displayed : text;
@@ -127,7 +127,7 @@ function BotMessage({ text, badge, isLatest }) {
   );
 }
 
-// ─── USER MESSAGE ─────────────────────────────────────────────────────────────
+
 function UserMessage({ text }) {
   return (
     <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: 22, animation: "slideUp 0.3s ease" }}>
@@ -153,7 +153,7 @@ function UserMessage({ text }) {
   );
 }
 
-// ─── THINKING ────────────────────────────────────────────────────────────────
+
 function Thinking() {
   return (
     <div style={{ display: "flex", justifyContent: "flex-start", marginBottom: 22 }}>
@@ -189,7 +189,7 @@ function Thinking() {
   );
 }
 
-// ─── EMPTY STATE ─────────────────────────────────────────────────────────────
+
 function EmptyState({ onPick }) {
   return (
     <div style={{
@@ -291,9 +291,9 @@ function EmptyState({ onPick }) {
   );
 }
 
-// ─── MAIN APP ─────────────────────────────────────────────────────────────────
+
 export default function App() {
-  const [messages, setMessages] = useState([]);   // {role, text, badge}
+  const [messages, setMessages] = useState([]);   
   const [input, setInput] = useState("");
   const [thinking, setThinking] = useState(false);
   const [latestBot, setLatestBot] = useState(null);
@@ -314,12 +314,12 @@ export default function App() {
     if (!q || thinking) return;
     setInput("");
 
-    // Add user message
+    
     const userMsg = { role: "user", text: q };
     setMessages(prev => [...prev, userMsg]);
     setThinking(true);
 
-    // Simulate "thinking" delay (600-900ms feels natural)
+
     setTimeout(() => {
       const match = findAnswer(q);
       const badge = BADGES[Math.floor(Math.random() * BADGES.length)];
